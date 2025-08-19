@@ -1,0 +1,138 @@
+.contacts-page {
+    color: #f1f1f1;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    background: #2c2c3e;
+  }
+  
+  .contacts-hero h1 {
+    font-size: 2.8rem;
+    color: #00eaff;
+    margin-bottom: 10px;
+  }
+  
+  .contacts-hero p {
+    font-size: 1.2rem;
+    color: #ccc;
+    max-width: 700px;
+    margin: 0 auto 10px auto;
+  }
+  
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 60px;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  
+  .info-box {
+    background: #1f1f2f;
+    border: 1px solid #00eaff;
+    border-radius: 12px;
+    padding: 15px;
+    transition: 0.3s;
+  }
+  
+  .info-box:hover {
+    box-shadow: 0 0 15px #00eaff88;
+    transform: translateY(-3px);
+  }
+  
+  .info-box h3 {
+    color: #00eaff;
+    margin-bottom: 8px;
+  }
+  
+  .info-box a {
+    color: #fff;
+    text-decoration: none;
+  }
+  
+  .messenger-section{
+    margin-bottom: 0;
+  }
+  .messenger-section h2 {
+    font-size: 2rem;
+    color: #00eaff;
+  }
+  
+  .messenger-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .messenger-btn {
+    position: relative;
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    background-color: transparent;
+    border: 2px solid currentColor;
+    color: currentColor;
+    overflow: hidden;
+    transition: color 0.3s ease;
+    z-index: 1;
+  }
+  
+  .messenger-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    border-radius: 30px;
+  }
+  
+  .messenger-btn:hover::after {
+    transform: scaleX(1);
+  }
+  
+  .messenger-btn span:hover {
+    color: #e0e0e0;
+  }
+  
+  /* Индивидуальные цвета через currentColor */
+  .vk {
+    color: #4c75a3;
+  }
+  .vk span{
+    color: #e0e0e0;
+  }
+  .telegram {
+    color: #0088cc;
+  }
+  .telegram span{
+    color: #e0e0e0;
+  }
+  .whatsapp span{
+    color: #e0e0e0;
+  }
+  .whatsapp {
+    color: #25d366;
+  }
+  .messenger-buttons {
+    margin-bottom: 15px;
+  }
+  @media (max-width: 1360px) {
+    .messenger-buttons {
+      margin-bottom: 15px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .messenger-buttons {
+      margin-bottom: 15px;
+    }
+  }

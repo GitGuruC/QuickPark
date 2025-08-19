@@ -1,0 +1,15 @@
+/* components/layout/PageLayout.css */
+
+.page-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  
+  .page-content , .page-content-reglog{
+    flex: 1;
+    padding: 20px; /* опционально */
+  }
+  .owners-main{
+    padding: 0;
+  }

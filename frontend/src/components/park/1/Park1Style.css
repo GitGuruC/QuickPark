@@ -1,0 +1,584 @@
+.homePark1 {
+  font-family: 'Arial', sans-serif;
+  background-color: #2C2C3E;
+  color: #E0E0E0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-container {
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+#map {
+width: 50%;
+height: 500px;
+margin-bottom: 20px;
+background-color: #2C2C3E;
+padding: 8px;
+overflow: hidden;
+border-radius: 20px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+margin-bottom: 2rem;
+}
+
+#map > ymaps {
+border-radius: 15px;
+overflow: hidden;
+}
+
+.map-container h2 {
+font-size: 2.2rem;
+color: #00E5FF;
+margin-bottom: 2rem;
+text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.parking-info {
+  text-align: center;
+}
+
+.imgParking {
+padding-top: 30px;
+display: flex;
+justify-content: center;
+gap: 50px;
+}
+
+.imgParking img {
+transition: transform 0.2s;
+}
+
+.imgParking img:hover {
+transform: scale(1.01);
+}
+
+.parking-info img {
+  width: 25%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.parking-info h2 {
+  color: #00E5FF;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.parking-info p {
+  font-size: 1.2rem;
+  color: #E0E0E0;
+  margin-bottom: 0.5rem;
+}
+
+.parking-info p:last-child {
+  font-weight: bold;
+  color: #00E5FF;
+}
+
+.parking-spots {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto;
+  gap: 50px;
+  justify-content: center;
+  text-align: center;
+}
+
+.parking-spot {
+  background-color: #00cc99; /* зелёный по умолчанию */
+  color: #ffffff;
+  width: 100px;
+  height: 100px;
+  align-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.parking-spot:hover {
+  z-index: 999;
+}
+
+.parking-spot::after {
+  border: 5px solid black;
+  z-index: 999;
+}
+
+.parking-spot.occupied {
+  background-color: #E53935; /* красный если занято */
+}
+
+.timer-text {
+  margin-top: 5px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #FFD700; /* золотистый цвет таймера */
+}
+
+.parking-lot h2 {
+  color: #00E5FF;
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.reservation-form-inline {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  padding: 20px;
+  border-radius: 8px;
+  display: none; /* По умолчанию скрыта */
+  gap: 10px;
+  z-index: 1000;
+}
+
+.parking-spot.selected .reservation-form-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1000; /* Показываем форму, если место выбрано */
+}
+
+.reservation-form-pay {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.parking-spot {
+  position: relative;
+}
+
+/* Затемнение фона */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Полупрозрачный черный фон */
+  z-index: 999; /* Он будет поверх других элементов */
+  display: none; /* По умолчанию скрыт */
+}
+
+/* При открытии формы бронирования показывать затемнение */
+.overlay.visible {
+  display: block;
+}
+
+/* Форма бронирования */
+.reservation-form-inline {
+  position: absolute;
+  top: 50%; /* Позиционируем по центру */
+  left: 50%;
+  transform: translate(-50%, -50%); /* Центрируем относительно экрана */
+  background-color: #333;
+  padding: 20px;
+  border-radius: 8px;
+  display: none; /* Скрыта по умолчанию */
+  gap: 10px;
+  z-index: 1000;
+  animation: slideIn 0.5s ease-out forwards; /* Анимация выезда */
+}
+
+/* Показываем форму, если место выбрано */
+.parking-spot.selected .reservation-form-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+/* Добавим анимацию выезда */
+@keyframes slideIn {
+  from {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+  }
+  to {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+  }
+}
+
+.close-button {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 80%;
+}
+
+.close-button:hover {
+  background-color: #ff1a1a;
+}
+
+.pay-button {
+  width: 110px;
+}
+
+.pay-button:hover {
+  background-color: #00E5FF;
+}
+
+.close-button {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 80%;
+}
+
+.close-button:hover {
+  background-color: #ff1a1a;
+}
+
+.parkings-tariff-park {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+  gap: 50px;
+  font-size: 1.5rem;
+}
+
+.parkings-tariff-item-park {
+  display: flex;
+  justify-content: space-between;
+  width: 60%;
+  border-bottom: 1px solid #1f1f2f;
+}
+
+.parkings-tariff-park-h2 {
+  font-size: 2.2rem;
+  color: #00E5FF;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+.reservation-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reservation-form {
+  background-color: #222222;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.7);
+  text-align: center;
+  width: 300px;
+}
+
+.reservation-form h3 {
+  font-size: 1.5rem;
+  color: #00E5FF;
+  margin-bottom: 20px;
+}
+
+.reservation-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  background-color: #333333;
+  border: none;
+  color: #fff;
+  border-radius: 5px;
+}
+
+.reservation-form input:focus {
+  outline: none;
+  background-color: #444444;
+}
+
+.reservation-form button {
+  width: 100%;
+  padding: 10px;
+  background-color: #00ffcc;
+  color: #121212;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.reservation-form button:hover {
+  background-color: #00cc99;
+}
+
+.reservation-form .close-button {
+  background-color: #ff3333;
+  margin-top: 10px;
+}
+
+.reservation-form .close-button:hover {
+  background-color: #cc0000;
+}
+
+/* Мобильная версия */
+
+/* Экран до 1360px */
+@media (max-width: 1360px) {
+  .homePark1 {
+      padding: 2rem 1rem;
+  }
+
+  #map {
+      width: 80%;
+      height: 400px;
+  }
+
+  .map-container h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.8rem;
+  }
+
+  .parking-info img {
+      width: 30%;
+      height: 350px;
+      margin-bottom: 1.2rem;
+      object-fit: cover;
+  }
+
+  .parking-info h2 {
+      font-size: 2rem;
+  }
+
+  .parking-info p {
+      font-size: 1.1rem;
+  }
+
+  .parking-info p:last-child {
+      font-size: 1.2rem;
+  }
+
+  .imgParking {
+      gap: 30px;
+  }
+
+  .parking-spots {
+      grid-template-columns: repeat(4, 1fr); /* 4 колонки для экранов до 1360px */
+      gap: 30px;
+      justify-content: center;
+      justify-items: center;
+  }
+
+  .parking-spot {
+      width: 90px;
+      height: 90px;
+  }
+
+  .reservation-form-inline {
+      top: 110%;
+  }
+
+  .parkings-tariff-park {
+      font-size: 1.4rem;
+  }
+
+  .parkings-tariff-item-park {
+      width: 70%;
+  }
+
+  .parkings-tariff-park-h2 {
+      font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .homePark1 {
+      padding: 1rem;
+  }
+
+  #map {
+      width: 100%;
+      height: 300px;
+  }
+
+  .map-container h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+  }
+
+  .imgParking {
+      align-items: center;
+      width: 100%;  /* На мобильных устройствах контейнер тоже растягивается на всю ширину */
+      gap: 20px;  /* Пространство между изображениями */
+  }
+
+  .imgParking img {
+      width: 80%; /* Изображения занимают 100% ширины */
+  }
+
+  .parking-info img {
+      width: 80%;
+      height: 300px; /* Устанавливаем фиксированную высоту */
+      object-fit: cover; /* Изображения все равно будут покрывать контейнер */
+      margin-bottom: 1rem;
+  }
+
+  .parking-info h2 {
+      font-size: 1.8rem;
+  }
+
+  .parking-info p {
+      font-size: 1rem;
+  }
+
+  .parking-info p:last-child {
+      font-size: 1.1rem;
+  }
+
+  .imgParking {
+      flex-direction: column;
+      gap: 20px;
+      object-fit: cover;
+  }
+
+  .parking-spots {
+      justify-content: center;
+      justify-items: center;
+      grid-template-columns: repeat(2, 1fr); /* 2 колонки для мобильных */
+      gap: 20px;
+  }
+
+  .parking-spot {
+      width: 80px;
+      height: 80px;
+  }
+
+  .reservation-form-inline {
+      top: 120%;
+  }
+
+  .parkings-tariff-park {
+      font-size: 1.3rem;
+  }
+
+  .parkings-tariff-item-park {
+      width: 80%;
+  }
+
+  .parkings-tariff-park-h2 {
+      font-size: 1.8rem;
+  }
+}
+.ownerBtn{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.owner-button {
+  background: linear-gradient(135deg, #00E5FF, #00C9A7);
+  width: 20%;
+  height: 60px;
+  color: #E0E0E0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.6), 0 0 5px rgba(0, 201, 167, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  animation: pulse-glow 2s infinite;
+}
+
+.owner-button:hover {
+  background: linear-gradient(135deg, #00FFD1, #00A6FF);
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.9), 0 0 10px rgba(0, 166, 255, 0.7);
+  transform: scale(1.05);
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 1);
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  }
+}
+
+
+.add-comment {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+
+}
+
+.add-comment textarea {
+  resize: none;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #2c2c3e;
+  color: #e0e0e0;
+  border: 1px solid #444;
+  font-size: 1rem;
+  font-family: 'Arial', sans-serif;
+  box-shadow: inset 0 0 5px rgba(0, 229, 255, 0.2);
+}
+
+.add-comment textarea:focus {
+  outline: none;
+  border-color: #00e5ff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
+
+.add-comment button {
+  align-self: flex-end;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #121212;
+  background-color: #00ffcc;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.6);
+}
+
+.add-comment button:hover {
+  background-color: #00cc99;
+  transform: scale(1.05);
+}
